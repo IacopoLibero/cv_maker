@@ -207,9 +207,12 @@ function addLanguage() {
                     <label>Livello</label>
                     <select class="lang-level">
                         <option value="">Seleziona</option>
-                        <option value="Principiante">Principiante</option>
-                        <option value="Intermedio">Intermedio</option>
-                        <option value="Avanzato">Avanzato</option>
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="B1">B1</option>
+                        <option value="B2">B2</option>
+                        <option value="C1">C1</option>
+                        <option value="C2">C2</option>
                         <option value="Madrelingua">Madrelingua</option>
                     </select>
                 </div>
@@ -330,9 +333,12 @@ function generateCVHTML(data) {
     // Calcola livelli lingue per progress bar
     const getLevelProgress = (level) => {
         switch(level.toLowerCase()) {
-            case 'principiante': return 25;
-            case 'intermedio': return 50;
-            case 'avanzato': return 75;
+            case 'a1': return 16;
+            case 'a2': return 33;
+            case 'b1': return 50;
+            case 'b2': return 66;
+            case 'c1': return 83;
+            case 'c2': return 100;
             case 'madrelingua': return 100;
             default: return 0;
         }
@@ -671,7 +677,7 @@ function loadSampleData() {
     
     // Lingua di esempio
     document.querySelector('.lang-name').value = 'Inglese';
-    document.querySelector('.lang-level').value = 'Avanzato';
+    document.querySelector('.lang-level').value = 'B2';
     
     // Genera il CV iniziale
     setTimeout(generateCV, 100);
