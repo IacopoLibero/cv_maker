@@ -1064,3 +1064,121 @@ textarea {
 .iacopo-contact-info ul li i.fab-linkedin {
     color: var(--iacopo-accent-color);
 }
+
+/* Color Theme Dropdown */
+.color-dropdown-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+}
+
+.color-theme-dropdown {
+    background: white;
+    border: 2px solid #e1e8ed;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 200px;
+    min-width: 0;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+.color-theme-dropdown:hover {
+    border-color: #667eea;
+    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.1);
+}
+
+.color-theme-dropdown:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.color-preview-indicator {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 2px solid #e1e8ed;
+    background: linear-gradient(45deg, rgba(157, 140, 85, 0.8), rgba(157, 140, 85, 1));
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.color-preview-indicator::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: 6px;
+    background: inherit;
+}
+
+/* Custom Color Picker */
+.custom-color-picker {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.custom-color-picker input[type="color"] {
+    width: 50px;
+    height: 40px;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 0;
+    background: none;
+    transition: all 0.3s ease;
+}
+
+.custom-color-picker input[type="color"]:hover {
+    border-color: #667eea;
+    transform: scale(1.05);
+}
+
+.custom-color-picker input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 6px;
+}
+
+.custom-color-picker input[type="color"]::-moz-color-swatch {
+    border: none;
+    border-radius: 6px;
+}
+
+.color-value {
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: #666;
+    background: #f8f9fa;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #e1e8ed;
+    min-width: 80px;
+    text-align: center;
+}
+
+.custom-color-section {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

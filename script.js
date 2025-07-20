@@ -1,5 +1,41 @@
 // Variabili globali
 let photoBase64 = null;
+let currentTheme = 'gold';
+let customColor = '#9d8c55';
+
+// Temi colore predefiniti
+const colorThemes = {
+    gold: {
+        primary: 'rgba(157, 140, 85, 0.8)',
+        secondary: 'rgba(157, 140, 85, 0.8)',
+        accent: 'rgba(157, 140, 85, 0.8)'
+    },
+    blue: {
+        primary: 'rgba(74, 144, 226, 0.8)',
+        secondary: 'rgba(74, 144, 226, 0.8)',
+        accent: 'rgba(74, 144, 226, 0.8)'
+    },
+    green: {
+        primary: 'rgba(39, 174, 96, 0.8)',
+        secondary: 'rgba(39, 174, 96, 0.8)',
+        accent: 'rgba(39, 174, 96, 0.8)'
+    },
+    purple: {
+        primary: 'rgba(142, 68, 173, 0.8)',
+        secondary: 'rgba(142, 68, 173, 0.8)',
+        accent: 'rgba(142, 68, 173, 0.8)'
+    },
+    red: {
+        primary: 'rgba(231, 76, 60, 0.8)',
+        secondary: 'rgba(231, 76, 60, 0.8)',
+        accent: 'rgba(231, 76, 60, 0.8)'
+    },
+    custom: {
+        primary: customColor,
+        secondary: customColor,
+        accent: customColor
+    }
+};
 
 // Inizializzazione quando il DOM è caricato
 document.addEventListener('DOMContentLoaded', function() {
@@ -31,6 +67,9 @@ function initializeEventListeners() {
     const form = document.getElementById('cvForm');
     form.addEventListener('input', debounce(generateCV, 500));
     form.addEventListener('change', generateCV);
+    
+    // Color theme selectors
+    initializeColorThemeSelectors();
 }
 
 // Gestione upload foto
@@ -636,6 +675,98 @@ function loadSampleData() {
     
     // Genera il CV iniziale
     setTimeout(generateCV, 100);
+}
+
+// Inizializza i selettori di tema colore
+function initializeColorThemeSelectors() {
+    const colorThemeSelect = document.getElementById('colorThemeSelect');
+    const customColorSection = document.getElementById('customColorSection');
+    const customColorInput = document.getElementById('customColor');
+    const colorPreviewIndicator = document.getElementById('colorPreviewIndicator');
+    const colorValue = document.getElementById('colorValue');
+    
+    // Gestione cambio tema dal dropdown
+    colorThemeSelect.addEventListener('change', (e) => {
+        const theme = e.target.value;
+        currentTheme = theme;
+        
+        // Aggiorna l'indicatore di colore
+        updateColorPreviewIndicator(theme);
+        
+        // Mostra/nascondi sezione colore personalizzato
+        if (theme === 'custom') {
+            customColorSection.style.display = 'block';
+            updateCustomColorTheme();
+        } else {
+            customColorSection.style.display = 'none';
+            applyColorTheme(theme);
+        }
+        
+        generateCV();
+    });
+    
+    // Gestione colore personalizzato
+    customColorInput.addEventListener('input', (e) => {
+        customColor = e.target.value;
+        colorValue.textContent = customColor.toUpperCase();
+        updateCustomColorTheme();
+        updateColorPreviewIndicator('custom');
+        if (currentTheme === 'custom') {
+            applyColorTheme('custom');
+            generateCV();
+        }
+    });
+    
+    // Inizializza l'indicatore di colore
+    updateColorPreviewIndicator(currentTheme);
+    if (colorValue) colorValue.textContent = customColor.toUpperCase();
+}
+
+// Aggiorna l'indicatore di anteprima colore
+function updateColorPreviewIndicator(theme) {
+    const colorPreviewIndicator = document.getElementById('colorPreviewIndicator');
+    if (!colorPreviewIndicator) return;
+    
+    const colors = getCurrentColors(theme);
+    const gradient = `linear-gradient(45deg, ${colors.primary}, ${colors.secondary})`;
+    colorPreviewIndicator.style.background = gradient;
+}
+
+// Aggiorna il tema colore personalizzato
+function updateCustomColorTheme() {
+    colorThemes.custom = {
+        primary: customColor,
+        secondary: customColor,
+        accent: customColor
+    };
+}
+
+// Aggiorna la preview del colore personalizzato
+function updateColorPreview() {
+    const colorPreview = document.getElementById('colorPreview');
+    if (colorPreview) {
+        colorPreview.style.background = `linear-gradient(45deg, ${customColor}, ${customColor}cc)`;
+    }
+}
+
+// Applica il tema colore al CV
+function applyColorTheme(theme) {
+    const colors = colorThemes[theme];
+    if (!colors) return;
+    
+    // Aggiorna le variabili CSS
+    const root = document.documentElement;
+    root.style.setProperty('--iacopo-primary-color', colors.primary);
+    root.style.setProperty('--iacopo-secondary-color', colors.secondary);
+    root.style.setProperty('--iacopo-accent-color', colors.accent);
+}
+
+// Ottieni i colori del tema corrente
+function getCurrentColors(theme) {
+    if (theme === 'custom') {
+        return colorThemes.custom || colorThemes.gold;
+    }
+    return colorThemes[theme] || colorThemes.gold;
 }
 
 // Utility: Debounce function
