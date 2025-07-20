@@ -766,6 +766,9 @@ textarea {
     width: 60%;
     padding: 30px 40px;
     padding-bottom: 0px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
 }
 
 .iacopo-photo {
@@ -938,12 +941,14 @@ textarea {
 }
 
 .iacopo-signature {
-    margin-top: 5%;
+    margin-top: auto;
+    margin-bottom: 30px;
     text-align: justify;
     font-size: 12px;
     line-height: 1.4;
     border-top: 1px solid #e0e0e0;
     padding-top: 20px;
+    padding-bottom: 10px;
 }
 
 .iacopo-job-roles {
